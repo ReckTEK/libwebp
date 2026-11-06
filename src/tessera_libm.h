@@ -1,5 +1,6 @@
-// Tessera: the non-exact maths functions libwebp calls, routed to one implementation (the Rust `libm` crate, exported by the
-// `tessera-webp` crate), so that an encoded file is the same on every platform. The platform's own libm differs in the last bit.
+// Tessera: the non-exact maths functions libwebp calls, routed to one implementation (the Rust `libm` crate, which the host of this
+// library defines these functions over), so that an encoded file is the same on every platform. The platform's own libm differs in
+// the last bit.
 // `sqrt`, `floor`, `ceil` and `fabs` are exact in IEEE arithmetic and stay as they are.
 
 #ifndef WEBP_TESSERA_LIBM_H_
