@@ -13,6 +13,7 @@
 #include <assert.h>
 #include <limits.h>
 #include <math.h>    // for pow()
+#include "src/tessera_libm.h"
 #include <stdio.h>
 #include <stdlib.h>  // for abs()
 #include <string.h>
@@ -406,7 +407,7 @@ static int IsEmptyRect(const FrameRectangle* const rect) {
 }
 
 static int QualityToMaxDiff(float quality) {
-  const double val = pow(quality / 100., 0.5);
+  const double val = tessera_pow(quality / 100., 0.5);
   const double max_diff = 31 * (1 - val) + 1 * val;
   return (int)(max_diff + 0.5);
 }

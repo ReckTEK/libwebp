@@ -13,6 +13,7 @@
 
 #include <assert.h>
 #include <math.h>
+#include "src/tessera_libm.h"
 #include <string.h>
 
 #include "src/dec/common_dec.h"
@@ -557,7 +558,7 @@ static void ResetSideInfo(const VP8EncIterator* const it) {
 #endif  // !defined(WEBP_DISABLE_STATS)
 
 static double GetPSNR(uint64_t mse, uint64_t size) {
-  return (mse > 0 && size > 0) ? 10. * log10(255. * 255. * size / mse) : 99;
+  return (mse > 0 && size > 0) ? 10. * tessera_log10(255. * 255. * size / mse) : 99;
 }
 
 //------------------------------------------------------------------------------

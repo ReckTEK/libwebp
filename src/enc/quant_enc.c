@@ -13,6 +13,7 @@
 
 #include <assert.h>
 #include <math.h>
+#include "src/tessera_libm.h"
 #include <stdlib.h>  // for abs()
 #include <string.h>
 
@@ -335,7 +336,7 @@ static double QualityToCompression(double c) {
   // this power-law: quant ~= compression ^ 1/3. This law holds well for
   // low quant. Finer modeling for high-quant would make use of kAcTable[]
   // more explicitly.
-  const double v = pow(linear_c, 1 / 3.);
+  const double v = tessera_pow(linear_c, 1 / 3.);
   return v;
 }
 
@@ -354,7 +355,7 @@ static double QualityToJPEGCompression(double c, double alpha) {
   const double expn = (alpha > amax) ? exp_min
                     : (alpha < amin) ? exp_max
                     : exp_max + slope * (alpha - amin);
-  const double v = pow(c, expn);
+  const double v = tessera_pow(c, expn);
   return v;
 }
 
@@ -416,7 +417,7 @@ void VP8SetSegmentParams(VP8Encoder* const enc, float quality) {
     // We modulate the base coefficient to accommodate for the quantization
     // susceptibility and allow denser segments to be quantized more.
     const double expn = 1. - amp * enc->dqm[i].alpha;
-    const double c = pow(c_base, expn);
+    const double c = tessera_pow(c_base, expn);
     const int q = (int)(127. * (1. - c));
     assert(expn > 0.);
     enc->dqm[i].quant = clip(q, 0, 127);

@@ -13,6 +13,7 @@
 
 #include <assert.h>
 #include <math.h>
+#include "src/tessera_libm.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -110,10 +111,10 @@ WEBP_DSP_INIT_FUNC(InitGammaTables) {
     const double norm = 1. / 255.;
     for (v = 0; v <= 255; ++v) {
       kGammaToLinearTab[v] =
-          (uint16_t)(pow(norm * v, kGamma) * kGammaScale + .5);
+          (uint16_t)(tessera_pow(norm * v, kGamma) * kGammaScale + .5);
     }
     for (v = 0; v <= GAMMA_TAB_SIZE; ++v) {
-      kLinearToGammaTab[v] = (int)(255. * pow(scale * v, 1. / kGamma) + .5);
+      kLinearToGammaTab[v] = (int)(255. * tessera_pow(scale * v, 1. / kGamma) + .5);
     }
     kGammaTablesOk = 1;
   }

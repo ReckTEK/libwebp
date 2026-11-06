@@ -20,6 +20,7 @@
 
 #include <assert.h>
 #include <math.h>
+#include "src/tessera_libm.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -56,7 +57,7 @@ static uint64_t FastSLog2Slow_MIPS32(uint32_t v) {
                           ((uint64_t)log_cnt << LOG_2_PRECISION_BITS)) +
            correction;
   } else {
-    return (uint64_t)(LOG_2_RECIPROCAL_FIXED_DOUBLE * v * log((double)v) + .5);
+    return (uint64_t)(LOG_2_RECIPROCAL_FIXED_DOUBLE * v * tessera_log((double)v) + .5);
   }
 }
 
@@ -88,7 +89,7 @@ static uint32_t FastLog2Slow_MIPS32(uint32_t v) {
     }
     return log_2;
   } else {
-    return (uint32_t)(LOG_2_RECIPROCAL_FIXED_DOUBLE * log((double)v) + .5);
+    return (uint32_t)(LOG_2_RECIPROCAL_FIXED_DOUBLE * tessera_log((double)v) + .5);
   }
 }
 

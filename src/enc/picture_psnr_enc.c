@@ -16,6 +16,7 @@
 #if !(defined(WEBP_DISABLE_STATS) || defined(WEBP_REDUCE_SIZE))
 
 #include <math.h>
+#include "src/tessera_libm.h"
 #include <stdlib.h>
 
 #include "src/webp/types.h"
@@ -121,13 +122,13 @@ static double AccumulateSSIM(const uint8_t* src, int src_stride,
 static const double kMinDistortion_dB = 99.;
 
 static double GetPSNR(double v, double size) {
-  return (v > 0. && size > 0.) ? -4.3429448 * log(v / (size * 255 * 255.))
+  return (v > 0. && size > 0.) ? -4.3429448 * tessera_log(v / (size * 255 * 255.))
                                : kMinDistortion_dB;
 }
 
 static double GetLogSSIM(double v, double size) {
   v = (size > 0.) ? v / size : 1.;
-  return (v < 1.) ? -10.0 * log10(1. - v) : kMinDistortion_dB;
+  return (v < 1.) ? -10.0 * tessera_log10(1. - v) : kMinDistortion_dB;
 }
 
 int WebPPlaneDistortion(const uint8_t* src, size_t src_stride,

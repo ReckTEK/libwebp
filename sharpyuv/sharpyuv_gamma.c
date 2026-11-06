@@ -14,6 +14,7 @@
 #include <assert.h>
 #include <float.h>
 #include <math.h>
+#include "src/tessera_libm.h"
 
 #include "sharpyuv/sharpyuv.h"
 #include "src/webp/types.h"
@@ -48,7 +49,7 @@ void SharpYuvInitGammaTables(void) {
         if (g <= thresh * 4.5) {
           value = g / 4.5;
         } else {
-          value = pow(a_rec * (g + a), kGammaF);
+          value = tessera_pow(a_rec * (g + a), kGammaF);
         }
         kGammaToLinearTabS[v] = (uint32_t)(value * final_scale + .5);
       }
@@ -65,7 +66,7 @@ void SharpYuvInitGammaTables(void) {
         if (g <= thresh) {
           value = 4.5 * g;
         } else {
-          value = (1. + a) * pow(g, 1. / kGammaF) - a;
+          value = (1. + a) * tessera_pow(g, 1. / kGammaF) - a;
         }
         kLinearToGammaTabS[v] =
             (uint32_t)(final_scale * value + 0.5);
@@ -129,10 +130,10 @@ static WEBP_INLINE float Roundf(float x) {
 }
 
 static WEBP_INLINE float Powf(float base, float exp) {
-  return (float)pow((double)base, (double)exp);
+  return (float)tessera_pow((double)base, (double)exp);
 }
 
-static WEBP_INLINE float Log10f(float x) { return (float)log10((double)x); }
+static WEBP_INLINE float Log10f(float x) { return (float)tessera_log10((double)x); }
 
 static float ToLinear709(float gamma) {
   if (gamma < 0.f) {
@@ -297,7 +298,7 @@ static float ToLinearHlg(float gamma) {
   } else if (gamma <= 0.5f) {
     return Powf((gamma * gamma) * (1.f / 3.f), 1.2f);
   }
-  return Powf((expf((gamma - 0.55991073f) / 0.17883277f) + 0.28466892f) / 12.0f,
+  return Powf((tessera_expf((gamma - 0.55991073f) / 0.17883277f) + 0.28466892f) / 12.0f,
               1.2f);
 }
 
@@ -308,7 +309,7 @@ static float FromLinearHlg(float linear) {
   } else if (linear <= (1.f / 12.f)) {
     return sqrtf(3.f * linear);
   }
-  return 0.17883277f * logf(12.f * linear - 0.28466892f) + 0.55991073f;
+  return 0.17883277f * tessera_logf(12.f * linear - 0.28466892f) + 0.55991073f;
 }
 
 uint32_t SharpYuvGammaToLinear(uint16_t v, int bit_depth,
